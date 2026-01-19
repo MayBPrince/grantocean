@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Grant Ocean Design System — Notion-inspired */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Core palette - warm neutrals */
+    --background: 40 20% 99%;
+    --foreground: 220 20% 10%;
+    
+    /* Surfaces */
+    --card: 40 15% 98%;
+    --card-foreground: 220 20% 10%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 20% 10%;
+    
+    /* Primary - deep ocean blue */
+    --primary: 220 70% 45%;
+    --primary-foreground: 0 0% 100%;
+    
+    /* Secondary - soft gray */
+    --secondary: 220 10% 94%;
+    --secondary-foreground: 220 20% 20%;
+    
+    /* Muted */
+    --muted: 220 10% 96%;
+    --muted-foreground: 220 10% 45%;
+    
+    /* Accent - warm highlight */
+    --accent: 35 90% 55%;
+    --accent-foreground: 220 20% 10%;
+    
+    /* Semantic */
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Success */
+    --success: 142 70% 45%;
+    --success-foreground: 0 0% 100%;
+    
+    /* Warning */
+    --warning: 38 92% 50%;
+    --warning-foreground: 220 20% 10%;
+    
+    /* Borders & inputs */
+    --border: 220 13% 90%;
+    --input: 220 13% 90%;
+    --ring: 220 70% 45%;
+    
+    --radius: 0.5rem;
+    
+    /* Sidebar */
+    --sidebar-background: 40 15% 97%;
+    --sidebar-foreground: 220 20% 20%;
+    --sidebar-primary: 220 70% 45%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 10% 92%;
+    --sidebar-accent-foreground: 220 20% 10%;
+    --sidebar-border: 220 13% 88%;
+    --sidebar-ring: 220 70% 45%;
+    
+    /* Grant Ocean specific */
+    --ocean-50: 210 100% 97%;
+    --ocean-100: 210 95% 93%;
+    --ocean-500: 220 70% 45%;
+    --ocean-600: 220 75% 38%;
+    --ocean-gradient: linear-gradient(135deg, hsl(220 70% 45%), hsl(200 80% 50%));
+    
+    --eligible: 142 70% 45%;
+    --disqualified: 0 72% 51%;
+    --pending: 38 92% 50%;
+  }
+
+  .dark {
+    --background: 220 20% 8%;
+    --foreground: 40 15% 95%;
+    --card: 220 18% 12%;
+    --card-foreground: 40 15% 95%;
+    --popover: 220 18% 10%;
+    --popover-foreground: 40 15% 95%;
+    --primary: 210 85% 55%;
+    --primary-foreground: 220 20% 8%;
+    --secondary: 220 15% 18%;
+    --secondary-foreground: 40 15% 90%;
+    --muted: 220 15% 18%;
+    --muted-foreground: 220 10% 55%;
+    --accent: 35 90% 55%;
+    --accent-foreground: 220 20% 8%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 142 70% 50%;
+    --success-foreground: 220 20% 8%;
+    --border: 220 15% 20%;
+    --input: 220 15% 20%;
+    --ring: 210 85% 55%;
+    --sidebar-background: 220 18% 10%;
+    --sidebar-foreground: 40 15% 90%;
+    --sidebar-primary: 210 85% 55%;
+    --sidebar-primary-foreground: 220 20% 8%;
+    --sidebar-accent: 220 15% 16%;
+    --sidebar-accent-foreground: 40 15% 95%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 210 85% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight;
+  }
+}
+
+@layer components {
+  .notion-hover {
+    @apply transition-colors duration-150 hover:bg-secondary/60;
+  }
+  
+  .ocean-card {
+    @apply bg-card border border-border rounded-lg p-4 transition-all duration-200;
+    @apply hover:shadow-md hover:border-primary/20;
+  }
+  
+  .ocean-badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-md text-xs font-medium;
+  }
+  
+  .ocean-badge-eligible {
+    @apply bg-green-100 text-green-800;
+  }
+  
+  .ocean-badge-deadline {
+    @apply bg-amber-100 text-amber-800;
+  }
+  
+  .ocean-badge-grant {
+    @apply bg-blue-100 text-blue-800;
+  }
+  
+  .ocean-badge-hackathon {
+    @apply bg-purple-100 text-purple-800;
+  }
+  
+  .ocean-badge-fellowship {
+    @apply bg-teal-100 text-teal-800;
+  }
+  
+  .deadline-urgent {
+    @apply text-destructive font-medium;
+  }
+  
+  .deadline-soon {
+    @apply text-warning font-medium;
+  }
+  
+  .deadline-normal {
+    @apply text-muted-foreground;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-out;
+  }
+  
+  .animate-slide-up {
+    animation: slideUp 0.4s ease-out;
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes slideUp {
+    from { 
+      opacity: 0; 
+      transform: translateY(10px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+  }
+}
